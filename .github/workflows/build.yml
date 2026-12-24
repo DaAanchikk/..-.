@@ -10,9 +10,10 @@ jobs:
     steps:
       - uses: actions/checkout@v4
 
-      - name: Распаковать проект
+      - name: Распаковать проект и подправить ABI
         run: |
           if [ -f ModPorterAndroid.zip ]; then unzip -o -q ModPorterAndroid.zip -d .; fi
+          sed -i 's/, "armeabi-v7a"//' app/build.gradle.kts
 
       - uses: actions/setup-java@v4
         with:
