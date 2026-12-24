@@ -10,10 +10,11 @@ jobs:
     steps:
       - uses: actions/checkout@v4
 
-      - name: Распаковать проект и подправить ABI
+      - name: Распаковать проект и применить исправления
         run: |
           if [ -f ModPorterAndroid.zip ]; then unzip -o -q ModPorterAndroid.zip -d .; fi
           sed -i 's/, "armeabi-v7a"//' app/build.gradle.kts
+          printf 'android.useAndroidX=true\nandroid.nonTransitiveRClass=true\n' > gradle.properties
 
       - uses: actions/setup-java@v4
         with:
